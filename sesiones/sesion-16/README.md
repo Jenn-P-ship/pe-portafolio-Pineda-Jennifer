@@ -36,3 +36,20 @@ Después de probar ambas alternativas, determine:
 No se proporciona el mecanismo para copiar el arreglo: investigue una alternativa
 compatible con TypeScript y justifique su elección.
 
+## Respuestas de análisis
+
+### Ejercicio 1. ¿Cambió realmente el precio?
+* **Predicción:** La variable original `precioProducto` conserva su valor inicial (`15`) y no cambia tras ejecutar la función.
+* **Explicación:** En TypeScript, los datos primitivos (`number`, `string`, `boolean`) se pasan **por valor**. Esto significa que la función recibe una copia independiente del dato; multiplicar el parámetro interno no altera la variable externa original.
+
+### Ejercicio 2. Lista de estudiantes presentes
+* **Predicción:** El arreglo `presentes` pasa de tener tres elementos a tener **cuatro elementos** (`["Ana", "Carlos", "Mario", "Lucía"]`).
+* **Comparación con el Ejercicio 1:** El comportamiento es **opuesto**. A diferencia de los números, los arreglos se pasan **por referencia**: la función recibe la referencia al mismo arreglo en memoria, por lo que cualquier cambio realizado sobre el parámetro modifica directamente la colección original.
+
+### Ejercicio 5. Función segura vs. función con efecto secundario
+* **¿Cuál produce un efecto secundario?** La **Alternativa A**, ya que altera directamente el contenido del arreglo externo recibido como argumento.
+* **¿Cuál conserva los datos originales?** La **Alternativa B**, porque trabaja sobre una copia independiente y devuelve un nuevo arreglo sin tocar el original.
+* **¿En qué situación utilizaría cada alternativa?**
+  * **Alternativa A:** Cuando se necesita actualizar definitivamente una lista única en memoria (por ejemplo, aplicar un ajuste oficial permanente al catálogo activo) y no se requiere conservar los precios anteriores.
+  * **Alternativa B:** Cuando se necesitan simular escenarios, generar reportes comparativos o mostrar precios proyectados manteniendo intactos los datos históricos originales.
+* **Mecanismo elegido para copiar el arreglo y justificación:** he usado el **operador de propagación (`[...listaPrecios]`)** porque es sintaxis nativa de TypeScript/JavaScript, conserva automáticamente el tipado `number[]` sin conversiones adicionales y realiza una copia superficial (*shallow copy*) que desvincula la referencia del arreglo original para arreglos de valores primitivos.

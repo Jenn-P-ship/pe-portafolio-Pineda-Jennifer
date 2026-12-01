@@ -31,3 +31,9 @@ Crea un arreglo tipado con tres solicitudes iniciales e identificadores diferent
 - Compara la cantidad de solicitudes del arreglo original antes y después de aplicar el filtro.
 - Explica si el filtro retiró alguna solicitud del arreglo original.
 
+---
+
+## Comprobación de resultados 
+
+* **Comparación antes y después del filtro:** Antes de aplicar `.filter()`, el arreglo `solicitudesPendientes` contenía **4 solicitudes**; después de ejecutar el filtro por la categoría `"Tecnología"`, el arreglo original sigue conteniendo exactamente **4 solicitudes**.
+* **¿El filtro retiró alguna solicitud del arreglo original?** **No.** El método `.filter()` no modifica (*muta*) el arreglo original; en su lugar, crea y devuelve un nuevo arreglo independiente que contiene únicamente las copias de los elementos que cumplieron la condición (`solicitud.categoria === "Tecnología"`), conservando intacta la lista original de solicitudes pendientes.

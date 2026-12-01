@@ -51,3 +51,29 @@ Establece en qué casos prácticos la tupla resulta superior en rendimiento o si
 qué situaciones la falta de claves semánticas genera deuda técnica en el desarrollo. 
 
 
+---
+
+## Análisis y respuestas de la sesión
+
+### 1. Respuesta del compilador ante errores en la tupla de coordenadas
+* **Al asignar un tercer valor (`[13.4833, -88.1833, 110]`):** TypeScript detiene la compilación indicando que una tupla de 3 elementos no es asignable a un tipo de 2 elementos (`[number, number]`), protegiendo la **longitud exacta** de la estructura.
+* **Al invertir el orden con un texto (`["13.4833", -88.1833]`):** TypeScript marca un error de tipo en la posición `0` porque exige estrictamente un `number` y recibió un `string`, protegiendo tanto el **tipo** como el **orden posicional**.
+
+---
+
+### 4. Por qué `(string | number)[]` permite mutaciones no deseadas
+Declarar `(string | number)[]` únicamente indica que el arreglo puede contener cualquier cantidad de cadenas o números mezclados en cualquier orden. Por ello, el compilador permite invertir el orden (`["OK", 200]`), dejar el arreglo vacío o insertar elementos adicionales mediante `.push()`, rompiendo la estructura esperada por quien consume la respuesta. Al reemplazarlo por una tupla (`readonly [number, string]`), TypeScript garantiza longitud fija de 2 elementos, orden estricto (`number` seguido de `string`) e inmutabilidad.
+
+---
+
+### 6. Decisión arquitectónica: Tupla vs. Interface
+
+Al comparar una tupla (`[string, number, boolean]`) frente a una interfaz formal (`interface RegistroPagoMunicipal { numeroCuenta: string; monto: number; solvente: boolean; }`), la elección depende del alcance y ciclo de vida del dato:
+
+* **Cuándo la tupla es superior en rendimiento o simplicidad:**
+  * En estructuras locales muy pequeñas, efímeras e indivisibles (como coordenadas `[lat, lng]`, retornos múltiples de una función interna o líneas de datos tabulares compactos), donde crear una interfaz formal añade verbosidad innecesaria.
+  * Cuando se requiere ocupar menos memoria en colecciones masivas en tiempo de ejecución, ya que en JavaScript compilado una tupla es simplemente un arreglo indexado (`["0012", 45.5, true]`) sin almacenar las cadenas de los nombres de propiedad en cada registro.
+
+* **Cuándo la falta de claves semánticas genera deuda técnica:**
+  * En entidades de dominio complejas o compartidas entre múltiples módulos (como un registro de pago municipal que viaja entre formularios, reportes y servicios), depender de índices numéricos (`registro[0]`, `registro[1]`, `registro[2]`) obliga a los desarrolladores a memorizar qué significa cada posición.
+  * Si en el futuro se agrega un nuevo campo (por ejemplo, `fechaPago`) o se cambia el orden de los elementos, todas las referencias por índice en el proyecto pueden romperse o interpretar datos erróneos silenciosamente (por ejemplo, confundir dos campos `string` seguidos), elevando el costo de mantenimiento y dificultando la lectura del código.
